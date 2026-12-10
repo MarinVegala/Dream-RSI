@@ -171,3 +171,10 @@ public class HelloController {
 ```
 
 Build, run, and open `http://localhost:8080/hello/world` — done!
+
+
+## 📖 Notes
+Content is for learning reference only.
+Information may become outdated.
+## 💬 Correction
+If you find mistakes, submit PR to fix.
