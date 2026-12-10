@@ -148,3 +148,26 @@ off-policy feedback. The improved policy is redeployed online, continuously expa
   year    = {2026}
 }
 ```
+
+
+## Quick Example
+
+Here is the classic "Hello Dream-RSI" in under 10 lines:
+
+```java
+@RestController
+public class HelloController {
+    private final Dream-RSIClient Dream-RSI;
+
+    public HelloController(Dream-RSIClient Dream-RSI) {
+        this.Dream-RSI = Dream-RSI;
+    }
+
+    @GetMapping("/hello/{name}")
+    public Greeting hello(@PathVariable String name) {
+        return Dream-RSI.greet(name);
+    }
+}
+```
+
+Build, run, and open `http://localhost:8080/hello/world` — done!
