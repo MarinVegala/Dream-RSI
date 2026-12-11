@@ -178,3 +178,24 @@ Content is for learning reference only.
 Information may become outdated.
 ## 💬 Correction
 If you find mistakes, submit PR to fix.
+
+
+## Caching
+
+Dream-RSI uses a multi-level cache strategy.
+
+### L1 — Process-local
+- Caffeine: `maximumSize=1000`, `expireAfterWrite=60s`
+- For hot config lookups that rarely change
+
+### L2 — Distributed
+- Redis: shared across instances
+- TTL = 300s by default
+- Cache key format: `Dream-RSI:{entity}:{id}`
+
+### Invalidation
+- Write-through: on update, L2 evicted + event published
+- Subscribers evict their local L1 on receive
+
+### Observability
+Cache hit/miss exposed as Micrometer metrics.
